@@ -1,0 +1,4 @@
+-DWIN32
+-o
+C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/src/ui/moc_mainwindow.cpp
+C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/mainwindow.h
