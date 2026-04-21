@@ -1,2 +1,12 @@
 [
+    {
+        "enabled": false,
+        "id": "1776788060",
+        "interval": 600,
+        "maxDays": 0,
+        "maxSize": 0,
+        "name": "ллл",
+        "source": "C:/Users/Mash/Desktop/ist",
+        "target": "C:/Users/Mash/Desktop/trg"
+    }
 ]

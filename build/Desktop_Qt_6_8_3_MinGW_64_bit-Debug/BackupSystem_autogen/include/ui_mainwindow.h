@@ -87,11 +87,11 @@ public:
     void retranslateUi(QMainWindow *MainWindow)
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "Backup System", nullptr));
-        createBtn->setText(QCoreApplication::translate("MainWindow", "Create", nullptr));
-        editBtn->setText(QCoreApplication::translate("MainWindow", "Edit", nullptr));
-        deleteBtn->setText(QCoreApplication::translate("MainWindow", "Delete", nullptr));
-        runBtn->setText(QCoreApplication::translate("MainWindow", "Run Backup", nullptr));
-        restoreBtn->setText(QCoreApplication::translate("MainWindow", "Restore", nullptr));
+        createBtn->setText(QCoreApplication::translate("MainWindow", "\320\241\320\276\320\267\320\264\320\260\321\202\321\214", nullptr));
+        editBtn->setText(QCoreApplication::translate("MainWindow", "\320\230\320\267\320\274\320\265\320\275\320\270\321\202\321\214", nullptr));
+        deleteBtn->setText(QCoreApplication::translate("MainWindow", "\320\243\320\264\320\260\320\273\320\270\321\202\321\214", nullptr));
+        runBtn->setText(QCoreApplication::translate("MainWindow", "\320\227\320\260\320\277\321\203\321\201\321\202\320\270\321\202\321\214 \320\272\320\276\320\277\320\270\321\200\320\276\320\262\320\260\320\275\320\270\320\265", nullptr));
+        restoreBtn->setText(QCoreApplication::translate("MainWindow", "\320\222\320\276\321\201\321\201\321\202\320\260\320\275\320\276\320\262\320\270\321\202\321\214", nullptr));
     } // retranslateUi
 
 };

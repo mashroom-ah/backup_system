@@ -1246,4 +1246,4 @@ C:/Users/Mash/Desktop/PKS/BackupSystem/src/infrastructure/JobRepository.cpp
 C:/Users/Mash/Desktop/PKS/BackupSystem/src/infrastructure/RetentionService.cpp
 C:/Users/Mash/Desktop/PKS/BackupSystem/src/main.cpp
 C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/restoredialog.cpp
- uic:ui_RestoreDialog.h
+ uic:ui_restoredialog.h

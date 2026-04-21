@@ -17,7 +17,6 @@ private:
     Schedule schedule;
     bool enabled;
     RetentionPolicy retention;
-
     std::vector<RestorePoint> restorePoints;
 
 public:
@@ -28,30 +27,33 @@ public:
               const Schedule& schedule,
               const RetentionPolicy& retention);
 
+    // Геттеры
     std::string getId() const;
     std::string getName() const;
 
     std::filesystem::path getSource() const;
     std::filesystem::path getTarget() const;
 
-    // Неконстантные версии (для модификации)
-    Schedule& getSchedule();
-    RetentionPolicy& getRetention();
-    std::vector<RestorePoint>& getRestorePoints();
-
-    // Const-версии (только для чтения)
-    const Schedule& getSchedule() const;
-    const RetentionPolicy& getRetention() const;
-    const std::vector<RestorePoint>& getRestorePoints() const;
-
     bool isEnabled() const;
 
+    Schedule& getSchedule();
+    const Schedule& getSchedule() const;
+
+    RetentionPolicy& getRetention();
+    const RetentionPolicy& getRetention() const;
+
+    std::vector<RestorePoint>& getRestorePoints();
+    const std::vector<RestorePoint>& getRestorePoints() const;
+
+    // Сеттеры
+    void setId(const std::string& newId) { id = newId; }  // Добавлен для редактирования
+    void setName(const std::string& newName) { name = newName; }
+    void setSource(const std::filesystem::path& newSource) { source = newSource; }
+    void setTarget(const std::filesystem::path& newTarget) { target = newTarget; }
+
+    // Действия
     void enable();
     void disable();
 
-    void setName(const std::string&);
-    void setSource(const std::filesystem::path&);
-    void setTarget(const std::filesystem::path&);
-
-    void addRestorePoint(const RestorePoint&);
+    void addRestorePoint(const RestorePoint& point);
 };

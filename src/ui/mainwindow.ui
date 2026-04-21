@@ -19,31 +19,31 @@
 
       <item>
        <widget class="QPushButton" name="createBtn">
-        <property name="text"><string>Create</string></property>
+        <property name="text"><string>Создать</string></property>
        </widget>
       </item>
 
       <item>
        <widget class="QPushButton" name="editBtn">
-        <property name="text"><string>Edit</string></property>
+        <property name="text"><string>Изменить</string></property>
        </widget>
       </item>
 
       <item>
        <widget class="QPushButton" name="deleteBtn">
-        <property name="text"><string>Delete</string></property>
+        <property name="text"><string>Удалить</string></property>
        </widget>
       </item>
 
       <item>
        <widget class="QPushButton" name="runBtn">
-        <property name="text"><string>Run Backup</string></property>
+        <property name="text"><string>Запустить копирование</string></property>
        </widget>
       </item>
 
       <item>
        <widget class="QPushButton" name="restoreBtn">
-        <property name="text"><string>Restore</string></property>
+        <property name="text"><string>Восстановить</string></property>
        </widget>
       </item>
 

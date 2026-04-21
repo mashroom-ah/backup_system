@@ -16,9 +16,11 @@ public:
     ~JobDialog();
 
     BackupJob getJob() const;
+    void setEditingId(const std::string& id) { editingId = id; }
 
 private:
     Ui::JobDialog* ui;
+    std::string editingId;
 
     int convertToSeconds(int value, QString type) const;
     void loadFromJob(const BackupJob& job);

@@ -12,6 +12,7 @@
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QDialog>
+#include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QListWidget>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QVBoxLayout>
@@ -23,12 +24,15 @@ class Ui_RestoreDialog
 public:
     QVBoxLayout *vboxLayout;
     QListWidget *listWidget;
-    QPushButton *okBtn;
+    QHBoxLayout *hboxLayout;
+    QPushButton *restoreBtn;
+    QPushButton *cancelBtn;
 
     void setupUi(QDialog *RestoreDialog)
     {
         if (RestoreDialog->objectName().isEmpty())
             RestoreDialog->setObjectName("RestoreDialog");
+        RestoreDialog->setMinimumSize(QSize(400, 300));
         vboxLayout = new QVBoxLayout(RestoreDialog);
         vboxLayout->setObjectName("vboxLayout");
         listWidget = new QListWidget(RestoreDialog);
@@ -36,10 +40,21 @@ public:
 
         vboxLayout->addWidget(listWidget);
 
-        okBtn = new QPushButton(RestoreDialog);
-        okBtn->setObjectName("okBtn");
+        hboxLayout = new QHBoxLayout();
+        hboxLayout->setObjectName("hboxLayout");
+        restoreBtn = new QPushButton(RestoreDialog);
+        restoreBtn->setObjectName("restoreBtn");
+        restoreBtn->setEnabled(false);
 
-        vboxLayout->addWidget(okBtn);
+        hboxLayout->addWidget(restoreBtn);
+
+        cancelBtn = new QPushButton(RestoreDialog);
+        cancelBtn->setObjectName("cancelBtn");
+
+        hboxLayout->addWidget(cancelBtn);
+
+
+        vboxLayout->addLayout(hboxLayout);
 
 
         retranslateUi(RestoreDialog);
@@ -49,8 +64,9 @@ public:
 
     void retranslateUi(QDialog *RestoreDialog)
     {
-        okBtn->setText(QCoreApplication::translate("RestoreDialog", "\320\222\320\276\321\201\321\201\321\202\320\260\320\275\320\276\320\262\320\270\321\202\321\214", nullptr));
-        (void)RestoreDialog;
+        RestoreDialog->setWindowTitle(QCoreApplication::translate("RestoreDialog", "\320\222\321\213\320\261\320\265\321\200\320\270\321\202\320\265 \321\202\320\276\321\207\320\272\321\203 \320\262\320\276\321\201\321\201\321\202\320\260\320\275\320\276\320\262\320\273\320\265\320\275\320\270\321\217", nullptr));
+        restoreBtn->setText(QCoreApplication::translate("RestoreDialog", "\320\222\320\276\321\201\321\201\321\202\320\260\320\275\320\276\320\262\320\270\321\202\321\214", nullptr));
+        cancelBtn->setText(QCoreApplication::translate("RestoreDialog", "\320\236\321\202\320\274\320\265\320\275\320\260", nullptr));
     } // retranslateUi
 
 };

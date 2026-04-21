@@ -22,7 +22,10 @@ MainWindow::MainWindow(QWidget *parent)
     timer.start(10000);
     connect(&timer, &QTimer::timeout, this, &MainWindow::onTimer);
 
-    loadJobs();
+    // ЗАГРУЖАЕМ СОХРАНЁННЫЕ ЗАДАЧИ
+    facade.loadJobs();
+
+    loadJobs();  // Отображаем в таблице
 }
 
 MainWindow::~MainWindow() {
@@ -30,36 +33,28 @@ MainWindow::~MainWindow() {
 }
 
 void MainWindow::loadJobs() {
-
     auto& jobs = facade.getJobs();
 
     ui->jobTable->setRowCount(jobs.size());
     ui->jobTable->setColumnCount(6);
 
     ui->jobTable->setHorizontalHeaderLabels({
-        "Имя",
-        "Источник",
-        "Хранилище",
-        "Период (сек)",
-        "Max дни",
-        "Включено"
+        "Имя", "Источник", "Хранилище", "Период (сек)", "Статус", "Размер (МБ)"
     });
 
     for (int i = 0; i < jobs.size(); i++) {
+        auto& job = jobs[i];
 
-        auto& j = jobs[i];
-
-        ui->jobTable->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(j.getName())));
-        ui->jobTable->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(j.getSource().string())));
-        ui->jobTable->setItem(i, 2, new QTableWidgetItem(QString::fromStdString(j.getTarget().string())));
-        ui->jobTable->setItem(i, 3, new QTableWidgetItem(QString::number(j.getSchedule().getInterval())));
-        ui->jobTable->setItem(i, 4, new QTableWidgetItem(QString::number(j.getRetention().getMaxDays())));
-        ui->jobTable->setItem(i, 5, new QTableWidgetItem(j.isEnabled() ? "Да" : "Нет"));
+        ui->jobTable->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(job.getName())));
+        ui->jobTable->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(job.getSource().string())));
+        ui->jobTable->setItem(i, 2, new QTableWidgetItem(QString::fromStdString(job.getTarget().string())));
+        ui->jobTable->setItem(i, 3, new QTableWidgetItem(QString::number(job.getSchedule().getInterval())));
+        ui->jobTable->setItem(i, 4, new QTableWidgetItem(job.isEnabled() ? "Включена" : "Выключена"));
+        ui->jobTable->setItem(i, 5, new QTableWidgetItem(QString::number(job.getRetention().getMaxStorageSize())));
     }
 }
 
 void MainWindow::onCreate() {
-
     JobDialog dialog(this);
 
     if (dialog.exec() == QDialog::Accepted) {
@@ -70,22 +65,21 @@ void MainWindow::onCreate() {
 }
 
 void MainWindow::onEdit() {
-
     int row = ui->jobTable->currentRow();
     if (row < 0) return;
 
     auto& job = facade.getJobs()[row];
 
-    JobDialog dialog(job, this);
+    JobDialog dialog(job, this);  // Передаём задачу для редактирования
 
     if (dialog.exec() == QDialog::Accepted) {
-        job = dialog.getJob();
+        auto updatedJob = dialog.getJob();
+        facade.updateJob(updatedJob);  // Сохраняем через фасад
         loadJobs();
     }
 }
 
 void MainWindow::onDelete() {
-
     int row = ui->jobTable->currentRow();
     if (row < 0) return;
 
@@ -96,13 +90,11 @@ void MainWindow::onDelete() {
 }
 
 void MainWindow::onRun() {
-
     int row = ui->jobTable->currentRow();
     if (row < 0) return;
 
     auto id = facade.getJobs()[row].getId();
 
-    // Исправлено: добавлена обработка QFuture (игнорируем, но предупреждение убрано)
     QFuture<void> future = QtConcurrent::run([=]() {
         try {
             facade.runBackup(id);
@@ -112,18 +104,15 @@ void MainWindow::onRun() {
             });
 
         } catch (...) {
-
             QMetaObject::invokeMethod(this, [=]() {
                 QMessageBox::critical(this, "Ошибка", "Ошибка при копировании. Закройте файлы.");
             });
         }
     });
-    // future можно сохранить в член класса, если нужно отслеживать выполнение
-    static_cast<void>(future); // подавление предупреждения о неиспользуемой переменной
+    static_cast<void>(future);
 }
 
 void MainWindow::onRestore() {
-
     int row = ui->jobTable->currentRow();
     if (row < 0) return;
 
@@ -132,7 +121,6 @@ void MainWindow::onRestore() {
     RestoreDialog dialog(job, this);
 
     if (dialog.exec() == QDialog::Accepted) {
-
         auto pointId = dialog.getSelectedPointId();
 
         QFuture<void> future = QtConcurrent::run([=]() {
@@ -154,13 +142,11 @@ void MainWindow::onRestore() {
 }
 
 void MainWindow::onTimer() {
-
     auto& jobs = facade.getJobs();
 
     for (auto& job : jobs) {
-
-        if (job.getSchedule().shouldRun(std::chrono::system_clock::now())) {
-
+        //  Проверяем enabled и у BackupJob, и у Schedule
+        if (job.isEnabled() && job.getSchedule().shouldRun(std::chrono::system_clock::now())) {
             QFuture<void> future = QtConcurrent::run([=]() mutable {
                 facade.runBackup(job.getId());
             });

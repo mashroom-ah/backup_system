@@ -1,43 +1,42 @@
 #include "application/BackupService.h"
-#include "domain/RestorePoint.h"
-
 #include <filesystem>
+
+namespace fs = std::filesystem;
 
 void BackupService::runBackup(BackupJob& job) {
 
     auto files = fileService.listFiles(job.getSource());
 
-    std::vector<std::filesystem::path> changed;
+    bool isFirst = job.getRestorePoints().empty();
 
-    if (job.getRestorePoints().empty()) {
-        changed = files; // полный бэкап
+    std::vector<fs::path> toCopy;
+
+    if (isFirst) {
+        toCopy = files; // FULL
     } else {
-        changed = diffService.getChangedFiles(files); // инкрементальный
+        auto changed = diffService.getChangedFiles(files);
+        toCopy = changed; // INCREMENTAL
     }
 
-    std::filesystem::path restorePath =
-        job.getTarget() / ("backup_" + std::to_string(std::time(nullptr)));
+    fs::path backupDir = job.getTarget() / std::to_string(std::time(nullptr));
+    fs::create_directories(backupDir);
 
-    std::filesystem::create_directories(restorePath);
-
-    for (auto& file : changed) {
-        auto dest = restorePath / file.filename();
+    for (auto& file : toCopy) {
+        fs::path dest = backupDir / fs::relative(file, job.getSource());
         fileService.copyFile(file, dest);
     }
 
-    // сжатие
-    compressionService.compress(restorePath);
+    compressionService.compress(backupDir);
 
-    // создаём restore point
     RestorePoint point(
         std::to_string(std::time(nullptr)),
-        restorePath,
-        job.getRestorePoints().empty() ? BackupType::FULL : BackupType::INCREMENTAL
+        backupDir,
+        std::chrono::system_clock::now(),
+        isFirst ? BackupType::FULL : BackupType::INCREMENTAL
         );
 
     job.addRestorePoint(point);
 
-    // retention policy
     retentionService.applyRetention(job);
 
     job.getSchedule().updateLastRun(std::chrono::system_clock::now());

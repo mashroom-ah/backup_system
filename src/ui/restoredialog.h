@@ -11,11 +11,16 @@ class RestoreDialog : public QDialog {
     Q_OBJECT
 
 public:
-    RestoreDialog(const BackupJob& job, QWidget* parent = nullptr);
+    explicit RestoreDialog(const BackupJob& job, QWidget *parent = nullptr);
     ~RestoreDialog();
 
     std::string getSelectedPointId() const;
 
+private slots:
+    void onRestore();      // Слот для кнопки восстановления
+    void onCancel();       // Слот для кнопки отмены
+    void onSelectionChanged();  // Слот для активации кнопки при выборе
+
 private:
-    Ui::RestoreDialog* ui;
+    Ui::RestoreDialog *ui;
 };

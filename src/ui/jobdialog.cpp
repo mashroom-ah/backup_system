@@ -4,7 +4,7 @@
 #include <QFileDialog>
 
 JobDialog::JobDialog(QWidget* parent)
-    : QDialog(parent), ui(new Ui::JobDialog) {
+    : QDialog(parent), ui(new Ui::JobDialog), editingId("") {  // Инициализация
 
     ui->setupUi(this);
 
@@ -22,6 +22,7 @@ JobDialog::JobDialog(QWidget* parent)
 
 JobDialog::JobDialog(const BackupJob& job, QWidget* parent)
     : JobDialog(parent) {
+    editingId = job.getId();  // Сохраняем ID
     loadFromJob(job);
 }
 
@@ -30,16 +31,13 @@ JobDialog::~JobDialog() {
 }
 
 int JobDialog::convertToSeconds(int value, QString type) const {
-
     if (type == "Минуты") return value * 60;
     if (type == "Часы") return value * 3600;
     if (type == "Дни") return value * 86400;
-
     return value;
 }
 
 void JobDialog::loadFromJob(const BackupJob& job) {
-
     ui->nameEdit->setText(QString::fromStdString(job.getName()));
     ui->sourceEdit->setText(QString::fromStdString(job.getSource().string()));
     ui->targetEdit->setText(QString::fromStdString(job.getTarget().string()));
@@ -57,7 +55,7 @@ void JobDialog::loadFromJob(const BackupJob& job) {
         ui->intervalType->setCurrentText("Минуты");
     }
 
-    ui->enabledCheck->setChecked(job.isEnabled());
+    ui->enabledCheck->setChecked(job.isEnabled());  // Загружаем статус
 
     auto& r = job.getRetention();
     ui->maxSizeSpin->setValue(r.getMaxStorageSize());
@@ -65,13 +63,13 @@ void JobDialog::loadFromJob(const BackupJob& job) {
 }
 
 BackupJob JobDialog::getJob() const {
-
-    std::string id = std::to_string(std::time(nullptr));
+    // Если редактируем - используем старый ID, иначе создаём новый
+    std::string id = editingId.empty() ? std::to_string(std::time(nullptr)) : editingId;
 
     Schedule schedule(
         convertToSeconds(ui->intervalSpin->value(),
                          ui->intervalType->currentText()),
-        ui->enabledCheck->isChecked()
+        ui->enabledCheck->isChecked()  // Передаём статус из чекбокса
         );
 
     RetentionPolicy retention;

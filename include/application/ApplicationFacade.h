@@ -15,9 +15,12 @@ public:
 
     void createJob(const BackupJob& job);
     void deleteJob(const std::string& id);
+    void updateJob(const BackupJob& job);
 
     void runBackup(const std::string& id);
     void restore(const std::string& jobId, const std::string& pointId);
+
+    void loadJobs();
 
     std::vector<BackupJob>& getJobs();
 };
