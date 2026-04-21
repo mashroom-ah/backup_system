@@ -24,6 +24,7 @@ private:
 
 private slots:
     void onCreate();
+    void onEdit();
     void onDelete();
     void onRun();
     void onRestore();

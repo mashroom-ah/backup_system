@@ -1,30 +1,9 @@
 #include "domain/RetentionPolicy.h"
 
-RetentionPolicy::RetentionPolicy(int maxStorageSize, int maxDays, int minRestorePoints)
-    : maxStorageSize(maxStorageSize),
-    maxDays(maxDays),
-    minRestorePoints(minRestorePoints) {}
+void RetentionPolicy::changeStorageSize(int v) { maxStorageSize = v; }
+void RetentionPolicy::changeMaxDays(int v) { maxDays = v; }
+void RetentionPolicy::changeMinRestorePoints(int v) { minRestorePoints = v; }
 
-int RetentionPolicy::getMaxStorageSize() const {
-    return maxStorageSize;
-}
-
-int RetentionPolicy::getMaxDays() const {
-    return maxDays;
-}
-
-int RetentionPolicy::getMinRestorePoints() const {
-    return minRestorePoints;
-}
-
-void RetentionPolicy::changeStorageSize(int size) {
-    maxStorageSize = size;
-}
-
-void RetentionPolicy::changeMaxDays(int days) {
-    maxDays = days;
-}
-
-void RetentionPolicy::changeMinRestorePoints(int count) {
-    minRestorePoints = count;
-}
+int RetentionPolicy::getMaxStorageSize() const { return maxStorageSize; }
+int RetentionPolicy::getMaxDays() const { return maxDays; }
+int RetentionPolicy::getMinRestorePoints() const { return minRestorePoints; }

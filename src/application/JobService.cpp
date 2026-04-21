@@ -1,18 +1,9 @@
-#include <algorithm>
 #include "application/JobService.h"
-#include "infrastructure/JobRepository.h"
-
-void JobService::load() {
-    jobs = JobRepository::instance().load();
-}
-
-void JobService::save() {
-    JobRepository::instance().save(jobs);
-}
+#include <algorithm>
 
 void JobService::createJob(const BackupJob& job) {
     jobs.push_back(job);
-    save();
+    repository.save(jobs);
 }
 
 void JobService::updateJob(const BackupJob& job) {
@@ -22,24 +13,22 @@ void JobService::updateJob(const BackupJob& job) {
             break;
         }
     }
-    save();
+    repository.save(jobs);
 }
 
 void JobService::deleteJob(const std::string& id) {
     jobs.erase(std::remove_if(jobs.begin(), jobs.end(),
-                              [&](const BackupJob& j) { return j.getId() == id; }),
-               jobs.end());
-    save();
+                              [&](const BackupJob& j) {
+                                  return j.getId() == id;
+                              }), jobs.end());
+
+    repository.save(jobs);
 }
 
 std::vector<BackupJob>& JobService::getJobs() {
     return jobs;
 }
 
-BackupJob* JobService::findById(const std::string& id) {
-    for (auto& j : jobs) {
-        if (j.getId() == id)
-            return &j;
-    }
-    return nullptr;
+void JobService::load() {
+    jobs = repository.load();
 }

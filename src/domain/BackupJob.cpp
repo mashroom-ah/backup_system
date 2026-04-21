@@ -6,46 +6,34 @@ BackupJob::BackupJob(const std::string& id,
                      const std::filesystem::path& target,
                      const Schedule& schedule,
                      const RetentionPolicy& retention)
-    : id(id),
-    name(name),
-    source(source),
-    target(target),
-    schedule(schedule),
-    enabled(true),
-    retention(retention) {}
+    : id(id), name(name), source(source), target(target),
+    schedule(schedule), enabled(true), retention(retention) {}
 
-std::string BackupJob::getId() const {
-    return id;
-}
+std::string BackupJob::getId() const { return id; }
+std::string BackupJob::getName() const { return name; }
 
-std::string BackupJob::getName() const {
-    return name;
-}
+std::filesystem::path BackupJob::getSource() const { return source; }
+std::filesystem::path BackupJob::getTarget() const { return target; }
 
-std::filesystem::path BackupJob::getSource() const {
-    return source;
-}
+// Неконстантные версии
+Schedule& BackupJob::getSchedule() { return schedule; }
+RetentionPolicy& BackupJob::getRetention() { return retention; }
+std::vector<RestorePoint>& BackupJob::getRestorePoints() { return restorePoints; }
 
-std::filesystem::path BackupJob::getTarget() const {
-    return target;
-}
+// Const-версии
+const Schedule& BackupJob::getSchedule() const { return schedule; }
+const RetentionPolicy& BackupJob::getRetention() const { return retention; }
+const std::vector<RestorePoint>& BackupJob::getRestorePoints() const { return restorePoints; }
 
-Schedule& BackupJob::getSchedule() {
-    return schedule;
-}
+bool BackupJob::isEnabled() const { return enabled; }
 
-RetentionPolicy& BackupJob::getRetention() {
-    return retention;
-}
+void BackupJob::enable() { enabled = true; }
+void BackupJob::disable() { enabled = false; }
 
-bool BackupJob::isEnabled() const {
-    return enabled;
-}
+void BackupJob::setName(const std::string& v) { name = v; }
+void BackupJob::setSource(const std::filesystem::path& v) { source = v; }
+void BackupJob::setTarget(const std::filesystem::path& v) { target = v; }
 
-void BackupJob::enable() {
-    enabled = true;
-}
-
-void BackupJob::disable() {
-    enabled = false;
+void BackupJob::addRestorePoint(const RestorePoint& p) {
+    restorePoints.push_back(p);
 }

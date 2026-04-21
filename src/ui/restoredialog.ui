@@ -1,0 +1,15 @@
+<ui version="4.0">
+<class>RestoreDialog</class>
+<widget class="QDialog" name="RestoreDialog">
+ <layout class="QVBoxLayout">
+  <item>
+   <widget class="QListWidget" name="listWidget"/>
+  </item>
+  <item>
+   <widget class="QPushButton" name="okBtn">
+    <property name="text"><string>Восстановить</string></property>
+   </widget>
+  </item>
+ </layout>
+</widget>
+</ui>

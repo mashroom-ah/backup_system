@@ -13,23 +13,19 @@ void ApplicationFacade::deleteJob(const std::string& id) {
 }
 
 void ApplicationFacade::runBackup(const std::string& id) {
-    auto job = jobService.findById(id);
-    if (job) {
-        backupService.runBackup(*job);
-        jobService.save();
+    for (auto& job : jobService.getJobs()) {
+        if (job.getId() == id) {
+            backupService.runBackup(job);
+            return;
+        }
     }
 }
 
 void ApplicationFacade::restore(const std::string& jobId, const std::string& pointId) {
-    auto job = jobService.findById(jobId);
-    if (!job) return;
-
-    auto points = storageService.getRestorePoints(job->getTarget() / job->getName());
-
-    for (auto& p : points) {
-        if (p.getId() == pointId) {
-            restoreService.restore(*job, p);
-            break;
+    for (auto& job : jobService.getJobs()) {
+        if (job.getId() == jobId) {
+            restoreService.restore(job, pointId);
+            return;
         }
     }
 }

@@ -10,6 +10,8 @@
 		"C:/Users/Mash/Desktop/PKS/BackupSystem/CMakeLists.txt",
 		"C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/.qtc/package-manager/auto-setup.cmake",
 		"C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/CMakeFiles/3.30.5/CMakeSystem.cmake",
+		"C:/dev/vcpkg/vcpkg/scripts/buildsystems/vcpkg.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeDependentOption.cmake",
 		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeSystemSpecificInitialize.cmake",
 		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/Platform/Windows-Initialize.cmake",
 		"C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/CMakeFiles/3.30.5/CMakeCXXCompiler.cmake",
@@ -262,7 +264,12 @@
 		"C:/Qt/6.8.3/mingw_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentTargets.cmake",
 		"C:/Qt/6.8.3/mingw_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentTargets-relwithdebinfo.cmake",
 		"C:/Qt/6.8.3/mingw_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentAdditionalTargetInfo.cmake",
-		"C:/Qt/6.8.3/mingw_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentVersionlessAliasTargets.cmake"
+		"C:/Qt/6.8.3/mingw_64/lib/cmake/Qt6Concurrent/Qt6ConcurrentVersionlessAliasTargets.cmake",
+		"C:/dev/vcpkg/vcpkg/installed/x64-windows/share/zlib/vcpkg-cmake-wrapper.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindZLIB.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/SelectLibraryConfigurations.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageHandleStandardArgs.cmake",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/FindPackageMessage.cmake"
 	],
 	"CMAKE_SOURCE_DIR" : "C:/Users/Mash/Desktop/PKS/BackupSystem",
 	"CROSS_CONFIG" : false,
@@ -271,18 +278,201 @@
 	"HEADERS" : 
 	[
 		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/application/ApplicationFacade.h",
+			"MU",
+			"4VGBEODAYN/moc_ApplicationFacade.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/application/BackupService.h",
+			"MU",
+			"4VGBEODAYN/moc_BackupService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/application/JobService.h",
+			"MU",
+			"4VGBEODAYN/moc_JobService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/application/RestoreService.h",
+			"MU",
+			"4VGBEODAYN/moc_RestoreService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/application/StorageService.h",
+			"MU",
+			"4VGBEODAYN/moc_StorageService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/domain/BackupJob.h",
+			"MU",
+			"RHPEHI62ZW/moc_BackupJob.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/domain/BackupType.h",
+			"MU",
+			"RHPEHI62ZW/moc_BackupType.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/domain/RestorePoint.h",
+			"MU",
+			"RHPEHI62ZW/moc_RestorePoint.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/domain/RetentionPolicy.h",
+			"MU",
+			"RHPEHI62ZW/moc_RetentionPolicy.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/domain/Schedule.h",
+			"MU",
+			"RHPEHI62ZW/moc_Schedule.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/dto/BackupJobDTO.h",
+			"MU",
+			"YC2KXZ4YXL/moc_BackupJobDTO.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/dto/JobConverter.h",
+			"MU",
+			"YC2KXZ4YXL/moc_JobConverter.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/infrastructure/CompressionService.h",
+			"MU",
+			"PKEQ4K6RN2/moc_CompressionService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/infrastructure/DiffService.h",
+			"MU",
+			"PKEQ4K6RN2/moc_DiffService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/infrastructure/FileService.h",
+			"MU",
+			"PKEQ4K6RN2/moc_FileService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/infrastructure/HashService.h",
+			"MU",
+			"PKEQ4K6RN2/moc_HashService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/infrastructure/JobRepository.h",
+			"MU",
+			"PKEQ4K6RN2/moc_JobRepository.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/include/infrastructure/RetentionService.h",
+			"MU",
+			"PKEQ4K6RN2/moc_RetentionService.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/jobdialog.h",
+			"MU",
+			"YPKJ5OE7LN/moc_jobdialog.cpp",
+			null
+		],
+		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/mainwindow.h",
-			"mU",
-			"",
+			"MU",
+			"YPKJ5OE7LN/moc_mainwindow.cpp",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/restoredialog.h",
+			"MU",
+			"YPKJ5OE7LN/moc_restoredialog.cpp",
 			null
 		]
 	],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
 	"INCLUDE_DIR" : "C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/BackupSystem_autogen/include",
+	"MOC_COMPILATION_FILE" : "C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/BackupSystem_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"MINGW_HAS_SECURE_API=1",
+		"QT_CONCURRENT_LIB",
+		"QT_CORE_LIB",
+		"QT_GUI_LIB",
+		"QT_WIDGETS_LIB",
+		"UNICODE",
+		"WIN32",
+		"WIN64",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_UNICODE",
+		"_WIN64"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"C:/Users/Mash/Desktop/PKS/BackupSystem/include",
+		"C:/Users/Mash/Desktop/PKS/BackupSystem/src",
+		"C:/Qt/6.8.3/mingw_64/include/QtWidgets",
+		"C:/Qt/6.8.3/mingw_64/include",
+		"C:/Qt/6.8.3/mingw_64/include/QtCore",
+		"C:/Qt/6.8.3/mingw_64/mkspecs/win32-g++",
+		"C:/Qt/6.8.3/mingw_64/include/QtGui",
+		"C:/Qt/6.8.3/mingw_64/include/QtConcurrent",
+		"C:/dev/vcpkg/vcpkg/installed/x64-windows/include",
+		"C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++",
+		"C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32",
+		"C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward",
+		"C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include",
+		"C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed",
+		"C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT",
+		"Q_ENUM_NS"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"C:/Qt/Tools/mingw1310_64/bin/g++.exe",
+		"-std=gnu++17",
+		"-dM",
+		"-E",
+		"-c",
+		"C:/Qt/Tools/CMake_64/share/cmake-3.30/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/BackupSystem_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 6,
 	"PARSE_CACHE_FILE" : "C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/CMakeFiles/BackupSystem_autogen.dir/ParseCache.txt",
-	"QT_MOC_EXECUTABLE" : "",
+	"QT_MOC_EXECUTABLE" : "C:/Qt/6.8.3/mingw_64/bin/moc.exe",
 	"QT_UIC_EXECUTABLE" : "C:/Qt/6.8.3/mingw_64/bin/uic.exe",
 	"QT_VERSION_MAJOR" : 6,
 	"QT_VERSION_MINOR" : 8,
@@ -291,99 +481,104 @@
 	[
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/application/ApplicationFacade.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/application/BackupService.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/application/JobService.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/application/RestoreService.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/application/StorageService.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/domain/BackupJob.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/domain/RestorePoint.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/domain/RetentionPolicy.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/domain/Schedule.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/dto/JobConverter.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/infrastructure/CompressionService.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/infrastructure/DiffService.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/infrastructure/FileService.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/infrastructure/HashService.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/infrastructure/JobRepository.cpp",
-			"mU",
+			"MU",
 			null
 		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/infrastructure/RetentionService.cpp",
-			"mU",
+			"MU",
 			null
 		],
-		[ "C:/Users/Mash/Desktop/PKS/BackupSystem/src/main.cpp", "mU", null ],
+		[ "C:/Users/Mash/Desktop/PKS/BackupSystem/src/main.cpp", "MU", null ],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/jobdialog.cpp",
+			"MU",
+			null
+		],
 		[
 			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/mainwindow.cpp",
-			"mU",
+			"MU",
+			null
+		],
+		[
+			"C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/restoredialog.cpp",
+			"MU",
 			null
 		]
 	],
 	"UIC_OPTIONS" : [],
 	"UIC_SEARCH_PATHS" : [],
-	"UIC_SKIP" : 
-	[
-		"C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/src/ui/moc_mainwindow.cpp",
-		"C:/Users/Mash/Desktop/PKS/BackupSystem/build/Desktop_Qt_6_8_3_MinGW_64_bit-Debug/ui_mainwindow.h",
-		"C:/Users/Mash/Desktop/PKS/BackupSystem/src/ui/mainwindow.ui"
-	],
+	"UIC_SKIP" : [],
 	"UIC_UI_FILES" : [],
 	"USE_BETTER_GRAPH" : true,
 	"VERBOSITY" : 0

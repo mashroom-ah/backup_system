@@ -15,11 +15,10 @@ private:
 public:
     RestorePoint(const std::string& id,
                  const std::filesystem::path& path,
-                 std::chrono::system_clock::time_point timestamp,
                  BackupType type);
 
     std::string getId() const;
     std::filesystem::path getPath() const;
     std::chrono::system_clock::time_point getTimestamp() const;
-    BackupType getType() const;
+    std::string getFormattedTime() const;
 };

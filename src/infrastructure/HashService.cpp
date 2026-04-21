@@ -1,25 +1,20 @@
 #include "infrastructure/HashService.h"
 #include <fstream>
-
-static unsigned int crc32(const std::string& data) {
-    unsigned int crc = 0xFFFFFFFF;
-
-    for (unsigned char c : data) {
-        crc ^= c;
-        for (int i = 0; i < 8; i++)
-            crc = (crc >> 1) ^ (0xEDB88320 & -(crc & 1));
-    }
-
-    return ~crc;
-}
+#include <zlib.h>
 
 std::string HashService::calculateHash(const std::filesystem::path& file) {
-    std::ifstream in(file, std::ios::binary);
-    if (!in)
-        return "";
 
-    std::string data((std::istreambuf_iterator<char>(in)),
-                     std::istreambuf_iterator<char>());
+    std::ifstream ifs(file, std::ios::binary);
+    if (!ifs) return "";
 
-    return std::to_string(crc32(data));
+    uLong crc = crc32(0L, Z_NULL, 0);
+
+    char buffer[4096];
+    while (ifs.read(buffer, sizeof(buffer)) || ifs.gcount()) {
+        crc = crc32(crc,
+                    reinterpret_cast<const Bytef*>(buffer),
+                    ifs.gcount());
+    }
+
+    return std::to_string(crc);
 }

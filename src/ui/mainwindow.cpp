@@ -1,13 +1,11 @@
-#include "mainwindow.h"
+#include "ui/mainwindow.h"
 #include "ui_mainwindow.h"
 
-#include <QInputDialog>
-#include <QFileDialog>
 #include <QMessageBox>
 #include <QtConcurrent>
-#include <chrono>
 
-#include "dto/JobConverter.h"
+#include "ui/jobdialog.h"
+#include "ui/restoredialog.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent),
@@ -16,6 +14,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
 
     connect(ui->createBtn, &QPushButton::clicked, this, &MainWindow::onCreate);
+    connect(ui->editBtn, &QPushButton::clicked, this, &MainWindow::onEdit);
     connect(ui->deleteBtn, &QPushButton::clicked, this, &MainWindow::onDelete);
     connect(ui->runBtn, &QPushButton::clicked, this, &MainWindow::onRun);
     connect(ui->restoreBtn, &QPushButton::clicked, this, &MainWindow::onRestore);
@@ -31,101 +30,141 @@ MainWindow::~MainWindow() {
 }
 
 void MainWindow::loadJobs() {
+
     auto& jobs = facade.getJobs();
 
     ui->jobTable->setRowCount(jobs.size());
-    ui->jobTable->setColumnCount(3);
-    ui->jobTable->setHorizontalHeaderLabels({"ID", "Name", "Enabled"});
+    ui->jobTable->setColumnCount(6);
+
+    ui->jobTable->setHorizontalHeaderLabels({
+        "Имя",
+        "Источник",
+        "Хранилище",
+        "Период (сек)",
+        "Max дни",
+        "Включено"
+    });
 
     for (int i = 0; i < jobs.size(); i++) {
-        auto dto = JobConverter::toDTO(jobs[i]);
 
-        ui->jobTable->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(dto.id)));
-        ui->jobTable->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(dto.name)));
-        ui->jobTable->setItem(i, 2, new QTableWidgetItem(dto.enabled ? "Yes" : "No"));
+        auto& j = jobs[i];
+
+        ui->jobTable->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(j.getName())));
+        ui->jobTable->setItem(i, 1, new QTableWidgetItem(QString::fromStdString(j.getSource().string())));
+        ui->jobTable->setItem(i, 2, new QTableWidgetItem(QString::fromStdString(j.getTarget().string())));
+        ui->jobTable->setItem(i, 3, new QTableWidgetItem(QString::number(j.getSchedule().getInterval())));
+        ui->jobTable->setItem(i, 4, new QTableWidgetItem(QString::number(j.getRetention().getMaxDays())));
+        ui->jobTable->setItem(i, 5, new QTableWidgetItem(j.isEnabled() ? "Да" : "Нет"));
     }
 }
 
 void MainWindow::onCreate() {
-    QString name = QInputDialog::getText(this, "Name", "Enter job name:");
-    if (name.isEmpty()) return;
 
-    QString source = QFileDialog::getExistingDirectory(this, "Select source");
-    QString target = QFileDialog::getExistingDirectory(this, "Select target");
+    JobDialog dialog(this);
 
-    BackupJobDTO dto;
-    dto.id = std::to_string(rand());
-    dto.name = name.toStdString();
-    dto.source = source.toStdString();
-    dto.target = target.toStdString();
-    dto.enabled = true;
-
-    auto job = JobConverter::fromDTO(dto);
-    facade.createJob(job);
-
-    loadJobs();
+    if (dialog.exec() == QDialog::Accepted) {
+        auto job = dialog.getJob();
+        facade.createJob(job);
+        loadJobs();
+    }
 }
 
-void MainWindow::onDelete() {
+void MainWindow::onEdit() {
+
     int row = ui->jobTable->currentRow();
     if (row < 0) return;
 
-    auto id = ui->jobTable->item(row, 0)->text().toStdString();
+    auto& job = facade.getJobs()[row];
+
+    JobDialog dialog(job, this);
+
+    if (dialog.exec() == QDialog::Accepted) {
+        job = dialog.getJob();
+        loadJobs();
+    }
+}
+
+void MainWindow::onDelete() {
+
+    int row = ui->jobTable->currentRow();
+    if (row < 0) return;
+
+    auto id = facade.getJobs()[row].getId();
     facade.deleteJob(id);
 
     loadJobs();
 }
 
 void MainWindow::onRun() {
+
     int row = ui->jobTable->currentRow();
     if (row < 0) return;
 
-    auto id = ui->jobTable->item(row, 0)->text().toStdString();
+    auto id = facade.getJobs()[row].getId();
 
-    QtConcurrent::run([=]() {
+    // Исправлено: добавлена обработка QFuture (игнорируем, но предупреждение убрано)
+    QFuture<void> future = QtConcurrent::run([=]() {
         try {
             facade.runBackup(id);
+
             QMetaObject::invokeMethod(this, [=]() {
-                QMessageBox::information(this, "Success", "Backup completed");
+                QMessageBox::information(this, "Успех", "Резервное копирование завершено");
             });
+
         } catch (...) {
+
             QMetaObject::invokeMethod(this, [=]() {
-                QMessageBox::critical(this, "Error", "Backup failed");
+                QMessageBox::critical(this, "Ошибка", "Ошибка при копировании. Закройте файлы.");
             });
         }
     });
+    // future можно сохранить в член класса, если нужно отслеживать выполнение
+    static_cast<void>(future); // подавление предупреждения о неиспользуемой переменной
 }
 
 void MainWindow::onRestore() {
+
     int row = ui->jobTable->currentRow();
     if (row < 0) return;
 
-    auto id = ui->jobTable->item(row, 0)->text().toStdString();
+    auto& job = facade.getJobs()[row];
 
-    QString point = QInputDialog::getText(this, "Restore", "Enter restore point ID:");
+    RestoreDialog dialog(job, this);
 
-    QtConcurrent::run([=]() {
-        try {
-            facade.restore(id, point.toStdString());
-            QMetaObject::invokeMethod(this, [=]() {
-                QMessageBox::information(this, "Success", "Restore completed");
-            });
-        } catch (...) {
-            QMetaObject::invokeMethod(this, [=]() {
-                QMessageBox::critical(this, "Error", "Restore failed");
-            });
-        }
-    });
+    if (dialog.exec() == QDialog::Accepted) {
+
+        auto pointId = dialog.getSelectedPointId();
+
+        QFuture<void> future = QtConcurrent::run([=]() {
+            try {
+                facade.restore(job.getId(), pointId);
+
+                QMetaObject::invokeMethod(this, [=]() {
+                    QMessageBox::information(this, "Успех", "Восстановление завершено");
+                });
+
+            } catch (...) {
+                QMetaObject::invokeMethod(this, [=]() {
+                    QMessageBox::critical(this, "Ошибка", "Ошибка восстановления");
+                });
+            }
+        });
+        static_cast<void>(future);
+    }
 }
 
 void MainWindow::onTimer() {
+
     auto& jobs = facade.getJobs();
 
     for (auto& job : jobs) {
+
         if (job.getSchedule().shouldRun(std::chrono::system_clock::now())) {
-            QtConcurrent::run([=]() mutable {
+
+            QFuture<void> future = QtConcurrent::run([=]() mutable {
                 facade.runBackup(job.getId());
             });
+            static_cast<void>(future);
         }
     }
 }

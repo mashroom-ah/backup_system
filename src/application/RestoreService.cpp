@@ -1,35 +1,26 @@
 #include "application/RestoreService.h"
-#include "infrastructure/FileService.h"
+#include "infrastructure/CompressionService.h"
 
 #include <filesystem>
-#include <chrono>
 
-static std::string restoreName(const std::string& base) {
-    auto now = std::chrono::system_clock::now();
-    std::time_t t = std::chrono::system_clock::to_time_t(now);
+void RestoreService::restore(BackupJob& job, const std::string& pointId) {
 
-    char buf[64];
-    std::strftime(buf, sizeof(buf), "%Y-%m-%d_%H-%M-%S", std::localtime(&t));
+    CompressionService compressionService;
 
-    return base + "_restored_" + buf;
-}
+    for (auto& point : job.getRestorePoints()) {
 
-void RestoreService::restore(BackupJob& job, const RestorePoint& point) {
-    FileService fileService;
+        if (point.getId() == pointId) {
 
-    auto source = point.getPath();
-    auto target = job.getSource();
+            std::filesystem::path restoreDir =
+                job.getSource().string() + "_restored_" + pointId;
 
-    if (std::filesystem::exists(target)) {
-        target = target.parent_path() / restoreName(target.filename().string());
-    }
+            std::filesystem::create_directories(restoreDir);
 
-    for (auto& entry : std::filesystem::recursive_directory_iterator(source)) {
-        if (entry.is_regular_file()) {
-            auto relative = std::filesystem::relative(entry.path(), source);
-            auto dest = target / relative;
+            compressionService.decompress(point.getPath(), restoreDir);
 
-            fileService.copyFile(entry.path(), dest);
+            return;
         }
     }
+
+    throw std::runtime_error("Restore point not found");
 }

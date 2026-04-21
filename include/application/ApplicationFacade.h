@@ -1,20 +1,14 @@
 #pragma once
 
-#include <vector>
-#include <string>
-
-#include "domain/BackupJob.h"
-#include "application/JobService.h"
-#include "application/BackupService.h"
-#include "application/RestoreService.h"
-#include "application/StorageService.h"
+#include "JobService.h"
+#include "BackupService.h"
+#include "RestoreService.h"
 
 class ApplicationFacade {
 private:
     JobService jobService;
     BackupService backupService;
     RestoreService restoreService;
-    StorageService storageService;
 
 public:
     ApplicationFacade();
