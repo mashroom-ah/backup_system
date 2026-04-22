@@ -15,8 +15,12 @@ void BackupService::runBackup(BackupJob& job) {
 
     if (isFirst) {
         toCopy = files; // FULL
+        // При первом бэкапе очищаем старые хэши
+        job.clearFileHashes();
     } else {
-        auto changed = diffService.getChangedFiles(files);
+        // передаём хэши из задачи в DiffService
+        auto& fileHashes = job.getFileHashes();
+        auto changed = diffService.getChangedFiles(files, fileHashes);
         toCopy = changed; // INCREMENTAL
     }
 
@@ -42,7 +46,7 @@ void BackupService::runBackup(BackupJob& job) {
     compressionService.compress(backupDir);
 
     RestorePoint point(
-        backup_dir_name,  // Используем имя директории как ID точки
+        backup_dir_name,
         backupDir,
         now,
         isFirst ? BackupType::FULL : BackupType::INCREMENTAL
@@ -53,4 +57,7 @@ void BackupService::runBackup(BackupJob& job) {
     retentionService.applyRetention(job);
 
     job.getSchedule().updateLastRun(now);
+
+    // Хэши уже обновлены в DiffService и сохранены в job
+    // Они будут сохранены в JSON при следующем вызове repository.save()
 }

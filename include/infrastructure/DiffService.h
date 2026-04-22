@@ -5,10 +5,8 @@
 #include <unordered_map>
 
 class DiffService {
-private:
-    std::unordered_map<std::string, std::string> previousHashes;
-
 public:
     std::vector<std::filesystem::path> getChangedFiles(
-        const std::vector<std::filesystem::path>& files);
+        const std::vector<std::filesystem::path>& files,
+        std::unordered_map<std::string, std::string>& fileHashes);
 };

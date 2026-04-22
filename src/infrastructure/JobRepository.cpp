@@ -38,6 +38,13 @@ void JobRepository::save(const std::vector<BackupJob>& jobs) {
         }
         obj["restorePoints"] = pointsArray;
 
+        // НОВОЕ: СОХРАНЯЕМ ХЭШИ ФАЙЛОВ
+        QJsonObject hashesObj;
+        for (const auto& [filePath, hash] : job.getFileHashes()) {
+            hashesObj[QString::fromStdString(filePath)] = QString::fromStdString(hash);
+        }
+        obj["fileHashes"] = hashesObj;
+
         array.append(obj);
     }
 
@@ -111,6 +118,17 @@ std::vector<BackupJob> JobRepository::load() {
                              << QString::fromStdString(pointPath.string());
                 }
             }
+        }
+
+        if (obj.contains("fileHashes")) {
+            auto hashesObj = obj["fileHashes"].toObject();
+            std::unordered_map<std::string, std::string> restoredHashes;
+            for (auto it = hashesObj.begin(); it != hashesObj.end(); ++it) {
+                restoredHashes[it.key().toStdString()] = it.value().toString().toStdString();
+            }
+            job.setFileHashes(restoredHashes);
+            qDebug() << "Restored" << restoredHashes.size() << "file hashes for job"
+                     << QString::fromStdString(job.getId());
         }
 
         jobs.push_back(job);

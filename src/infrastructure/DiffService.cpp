@@ -2,7 +2,8 @@
 #include "infrastructure/HashService.h"
 
 std::vector<std::filesystem::path> DiffService::getChangedFiles(
-    const std::vector<std::filesystem::path>& files) {
+    const std::vector<std::filesystem::path>& files,
+    std::unordered_map<std::string, std::string>& fileHashes) {
 
     HashService hashService;
     std::vector<std::filesystem::path> changed;
@@ -11,11 +12,11 @@ std::vector<std::filesystem::path> DiffService::getChangedFiles(
         auto hash = hashService.calculateHash(file);
         auto pathStr = file.string();
 
-        if (previousHashes.find(pathStr) == previousHashes.end() ||
-            previousHashes[pathStr] != hash) {
-
+        // Проверяем по переданным хэшам (которые хранятся в BackupJob)
+        auto it = fileHashes.find(pathStr);
+        if (it == fileHashes.end() || it->second != hash) {
             changed.push_back(file);
-            previousHashes[pathStr] = hash;
+            fileHashes[pathStr] = hash;  // Обновляем хэш
         }
     }
 

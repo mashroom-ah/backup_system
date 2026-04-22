@@ -3,6 +3,7 @@
 #include <string>
 #include <filesystem>
 #include <vector>
+#include <unordered_map>
 
 #include "Schedule.h"
 #include "RetentionPolicy.h"
@@ -18,6 +19,9 @@ private:
     bool enabled;
     RetentionPolicy retention;
     std::vector<RestorePoint> restorePoints;
+
+    // хэши файлов для инкрементального копирования
+    std::unordered_map<std::string, std::string> fileHashes;
 
 public:
     BackupJob(const std::string& id,
@@ -45,8 +49,14 @@ public:
     std::vector<RestorePoint>& getRestorePoints();
     const std::vector<RestorePoint>& getRestorePoints() const;
 
+    std::unordered_map<std::string, std::string>& getFileHashes();
+    const std::unordered_map<std::string, std::string>& getFileHashes() const;
+    void setFileHashes(const std::unordered_map<std::string, std::string>& hashes);
+    void updateFileHash(const std::string& filePath, const std::string& hash);
+    void clearFileHashes();
+
     // Сеттеры
-    void setId(const std::string& newId) { id = newId; }  // Добавлен для редактирования
+    void setId(const std::string& newId) { id = newId; }
     void setName(const std::string& newName) { name = newName; }
     void setSource(const std::filesystem::path& newSource) { source = newSource; }
     void setTarget(const std::filesystem::path& newTarget) { target = newTarget; }
