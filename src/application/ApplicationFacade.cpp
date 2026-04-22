@@ -10,8 +10,9 @@ void ApplicationFacade::createJob(const BackupJob& job) {
 
     for (auto& j : jobs) {
         if (j.getId() == job.getId()) {
-            if (j.isEnabled()) {  // Проверяем, включена ли задача
+            if (j.isEnabled()) {
                 backupService.runBackup(j);
+                jobService.updateJob(j);  // Сохраняем после бэкапа
             }
             break;
         }
@@ -32,6 +33,7 @@ void ApplicationFacade::runBackup(const std::string& id) {
     for (auto& job : jobs) {
         if (job.getId() == id && job.isEnabled()) {
             backupService.runBackup(job);
+            jobService.updateJob(job);  // СОХРАНЯЕМ ИЗМЕНЕНИЯ
             return;
         }
     }
@@ -61,5 +63,5 @@ std::vector<BackupJob>& ApplicationFacade::getJobs() {
 }
 
 void ApplicationFacade::loadJobs() {
-    jobService.load();  // Загружаем из файла
+    jobService.load();
 }

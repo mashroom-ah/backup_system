@@ -9,6 +9,8 @@ void JobService::createJob(const BackupJob& job) {
 void JobService::updateJob(const BackupJob& job) {
     for (auto& j : jobs) {
         if (j.getId() == job.getId()) {
+            // Сохраняем точки восстановления из старой задачи
+            // Они уже скопированы в новую в getJob()
             j = job;
             break;
         }

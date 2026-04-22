@@ -1,5 +1,7 @@
 #include "application/BackupService.h"
 #include <filesystem>
+#include <iomanip>
+#include <sstream>
 
 namespace fs = std::filesystem;
 
@@ -18,7 +20,18 @@ void BackupService::runBackup(BackupJob& job) {
         toCopy = changed; // INCREMENTAL
     }
 
-    fs::path backupDir = job.getTarget() / std::to_string(std::time(nullptr));
+    // Улучшенный нейминг с ID задачи и timestamp
+    auto now = std::chrono::system_clock::now();
+    auto now_time_t = std::chrono::system_clock::to_time_t(now);
+
+    std::stringstream ss;
+    ss << std::put_time(std::localtime(&now_time_t), "%Y%m%d_%H%M%S");
+    std::string timestamp_str = ss.str();
+
+    std::string backup_dir_name = job.getId() + "_" + timestamp_str +
+                                  (isFirst ? "_FULL" : "_INC");
+
+    fs::path backupDir = job.getTarget() / backup_dir_name;
     fs::create_directories(backupDir);
 
     for (auto& file : toCopy) {
@@ -29,9 +42,9 @@ void BackupService::runBackup(BackupJob& job) {
     compressionService.compress(backupDir);
 
     RestorePoint point(
-        std::to_string(std::time(nullptr)),
+        backup_dir_name,  // Используем имя директории как ID точки
         backupDir,
-        std::chrono::system_clock::now(),
+        now,
         isFirst ? BackupType::FULL : BackupType::INCREMENTAL
         );
 
@@ -39,5 +52,5 @@ void BackupService::runBackup(BackupJob& job) {
 
     retentionService.applyRetention(job);
 
-    job.getSchedule().updateLastRun(std::chrono::system_clock::now());
+    job.getSchedule().updateLastRun(now);
 }

@@ -38,6 +38,7 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
+        MainWindow->resize(768, 303);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
         vboxLayout = new QVBoxLayout(centralwidget);

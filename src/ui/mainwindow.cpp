@@ -70,12 +70,23 @@ void MainWindow::onEdit() {
 
     auto& job = facade.getJobs()[row];
 
-    JobDialog dialog(job, this);  // Передаём задачу для редактирования
+    // Сохраняем ID и точки восстановления оригинальной задачи
+    JobDialog dialog(job, this);
 
     if (dialog.exec() == QDialog::Accepted) {
         auto updatedJob = dialog.getJob();
-        facade.updateJob(updatedJob);  // Сохраняем через фасад
+
+        // Убеждаемся, что ID не изменился
+        if (updatedJob.getId() != job.getId()) {
+            QMessageBox::warning(this, "Ошибка", "ID задачи не должен меняться!");
+            return;
+        }
+
+        facade.updateJob(updatedJob);
         loadJobs();
+
+        QMessageBox::information(this, "Успех",
+                                 "Задача обновлена. Точки восстановления сохранены.");
     }
 }
 

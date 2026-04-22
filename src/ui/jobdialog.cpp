@@ -2,9 +2,10 @@
 #include "ui_JobDialog.h"
 
 #include <QFileDialog>
+#include <QMessageBox>
 
 JobDialog::JobDialog(QWidget* parent)
-    : QDialog(parent), ui(new Ui::JobDialog), editingId("") {  // Инициализация
+    : QDialog(parent), ui(new Ui::JobDialog), editingId(""), originalJob(nullptr) {
 
     ui->setupUi(this);
 
@@ -22,8 +23,10 @@ JobDialog::JobDialog(QWidget* parent)
 
 JobDialog::JobDialog(const BackupJob& job, QWidget* parent)
     : JobDialog(parent) {
-    editingId = job.getId();  // Сохраняем ID
+    editingId = job.getId();
+    originalJob = std::make_unique<BackupJob>(job);  // Копируем задачу
     loadFromJob(job);
+    setupForEditMode();
 }
 
 JobDialog::~JobDialog() {
@@ -35,6 +38,18 @@ int JobDialog::convertToSeconds(int value, QString type) const {
     if (type == "Часы") return value * 3600;
     if (type == "Дни") return value * 86400;
     return value;
+}
+
+void JobDialog::setupForEditMode() {
+    // Блокируем поля с путями при редактировании
+    ui->sourceEdit->setReadOnly(true);
+    ui->targetEdit->setReadOnly(true);
+    ui->sourceBtn->setEnabled(false);
+    ui->targetBtn->setEnabled(false);
+
+    // Добавляем пояснение
+    ui->sourceEdit->setToolTip("Путь к источнику нельзя изменить при редактировании");
+    ui->targetEdit->setToolTip("Путь к хранилищу нельзя изменить при редактировании");
 }
 
 void JobDialog::loadFromJob(const BackupJob& job) {
@@ -55,7 +70,7 @@ void JobDialog::loadFromJob(const BackupJob& job) {
         ui->intervalType->setCurrentText("Минуты");
     }
 
-    ui->enabledCheck->setChecked(job.isEnabled());  // Загружаем статус
+    ui->enabledCheck->setChecked(job.isEnabled());
 
     auto& r = job.getRetention();
     ui->maxSizeSpin->setValue(r.getMaxStorageSize());
@@ -63,25 +78,54 @@ void JobDialog::loadFromJob(const BackupJob& job) {
 }
 
 BackupJob JobDialog::getJob() const {
-    // Если редактируем - используем старый ID, иначе создаём новый
     std::string id = editingId.empty() ? std::to_string(std::time(nullptr)) : editingId;
 
     Schedule schedule(
         convertToSeconds(ui->intervalSpin->value(),
                          ui->intervalType->currentText()),
-        ui->enabledCheck->isChecked()  // Передаём статус из чекбокса
+        ui->enabledCheck->isChecked()
         );
 
     RetentionPolicy retention;
     retention.changeStorageSize(ui->maxSizeSpin->value());
     retention.changeMaxDays(ui->maxDaysSpin->value());
 
-    return BackupJob(
+    // В режиме редактирования используем исходные пути
+    std::filesystem::path source;
+    std::filesystem::path target;
+
+    if (editingId.empty()) {
+        // Создание новой задачи
+        source = std::filesystem::path(ui->sourceEdit->text().toStdString());
+        target = std::filesystem::path(ui->targetEdit->text().toStdString());
+    } else {
+        // Редактирование - берем пути из оригинала
+        source = originalJob->getSource();
+        target = originalJob->getTarget();
+    }
+
+    BackupJob newJob(
         id,
         ui->nameEdit->text().toStdString(),
-        ui->sourceEdit->text().toStdString(),
-        ui->targetEdit->text().toStdString(),
+        source,
+        target,
         schedule,
         retention
         );
+
+    // В режиме редактирования восстанавливаем точки восстановления
+    if (!editingId.empty() && originalJob) {
+        for (const auto& point : originalJob->getRestorePoints()) {
+            newJob.addRestorePoint(point);
+        }
+    }
+
+    // Сохраняем статус enabled
+    if (ui->enabledCheck->isChecked()) {
+        newJob.enable();
+    } else {
+        newJob.disable();
+    }
+
+    return newJob;
 }
